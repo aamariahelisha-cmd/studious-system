@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A Letter for You</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="intro" id="introText">
+      i hope you read this, even if it's too late.
+    </div>
+    <button class="btn" onclick="showLetter()">Read it</button>
+
+    <div class="letter" id="letterBox">
+      <p id="typedText"></p>
+      <img src="ttd.png" alt="Signature" class="signature" />
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+const message = `I don’t even know where to begin, because my heart feels so heavy, and yet at the same time it’s still full of you. We broke up, yes—but even in the middle of all this pain, I can’t help but admit that deep down, I still want it to be us. That was always my wish, my dream, my prayer—to end up with you, no matter what storms we had to go through.
+
+
+
+I know we made mistakes. We hurt each other in ways we never wanted to. We got tired, we misunderstood each other, and maybe we forgot how to meet in the middle. But even with all that, I can’t erase the fact that you were my safe place, my comfort, my happiness. I wanted it to be us who fought for each other harder. I wanted it to be us who held on until things got better. I wanted it to be us who, despite everything, still chose each other every single day.
+
+
+
+And maybe this breakup is teaching us something—maybe it’s not the end, maybe it’s just a pause. Maybe we need this distance to grow, to heal, to find ourselves individually so that when we meet again, we’ll be stronger, wiser, and ready to love better. I like to believe that love like ours doesn’t just disappear. It lingers, it waits, it fights in silence even when words fall apart.
+
+
+
+I still imagine a future where it’s you and me. Where all of this pain becomes part of our story, not the ending of it. I imagine us looking back one day, saying, “We went through the worst, but we still found our way back.” I imagine us laughing again, holding each other again, and promising never to let go this time.
+
+
+
+Sometimes, I just sit in silence and think about everything we went through—every laugh, every fight, every late-night conversation, every little memory that still plays in my mind like it just happened yesterday. And even though we’re not together right now, I wanted you to know this: all of it was worth it. Every single moment with you, whether it was good or bad, was worth it because it was with you.
+
+
+
+I wanted you to know that being with you was never a mistake. That no matter how much it hurts now, I’d still choose you, over and over, in every version of my life. You made me feel things I never thought I could feel, and you gave me a kind of love I’ll never forget. I wanted you to know that to me, you’ll always be one of the best parts of my story.
+
+
+
+Yes, we broke up. Yes, it hurts. But deep down, I still believe in us. I still believe that maybe this is just part of our journey, not the ending of it. Maybe we needed this time apart to learn, to grow, to figure ourselves out. Maybe we needed this distance so that one day, when we find our way back, we’ll be stronger, wiser, and even more ready for the love we deserve to share.
+
+
+
+I wanted it to be us who made it through everything. I wanted it to be us standing side by side, proud of how far we came. I wanted it to be us who proved that no matter how many storms hit us, we’d never let go. And even now, after everything, I still want it to be us. And maybe that’s what I’m doing—holding on, not to the pain, but to the hope that this isn’t the end.
+
+
+
+So if ever you doubt, I hope you remember this: all of it—every smile, every tear, every fight, every hug, every moment—was worth it because it was with you. And no matter how far apart we are right now, my heart still whispers the same thing it always has: I wanted it to be us… and deep down, I still believe it can be.
+
+         
+
+                                             I wanted it to be us.
+
+function showLetter() {
+  document.getElementById("introText").style.opacity = 0;
+  document.querySelector(".btn").style.display = "none";
+
+  setTimeout(() => {
+    const letterBox = document.getElementById("letterBox");
+    const typedText = document.getElementById("typedText");
+    letterBox.style.display = "block";
+    let i = 0;
+
+    function typeWriter() {
+      if (i < message.length) {
+        typedText.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 30);
+      }
+    }
+
+    typeWriter();
+  }, 600);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Georgia", serif;
+  background: #1e1e2f;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+}
+.intro {
+  text-align: center;
+  font-size: 1.4rem;
+  margin-bottom: 30px;
+  opacity: 1;
+  transition: opacity 1s ease;
+}
+.btn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  background: #f5eeef;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  color: rgb(5, 2, 2);
+  transition: 0.3s;
+}
+.btn:hover {
+  background: #b1acad;
+}
+.letter {
+  display: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    #fdf6e3 0px,
+    #fdf6e3 27px,
+    #d2d2d2 28px
+  );
+  color: #333;
+  padding: 30px 30px 30px 70px;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 500px;
+  height: 600px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-align: left;
+  position: relative;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-family: "Courier New", monospace;
+  overflow: visible;
+}
+.letter p {
+  margin-top: -55px;
+  overflow: hidden;
+}
+.letter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25px;
+  height: 100%;
+  background-image: radial-gradient(circle, #1e1e2f 6px, transparent 7px);
+  background-size: 25px 40px;
+  background-repeat: repeat-y;
+  background-position: center;
+  pointer-events: none;
+}
+.signature {
+  position: absolute;
+  bottom: -20px;
+  right: 6px;
+  width: 180px;
+  opacity: 0.9;
+  pointer-events: none;
+  transform: rotate(-2deg);
